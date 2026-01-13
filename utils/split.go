@@ -13,6 +13,7 @@ func Split(s string) []string {
 			enclosedStr := getEnclosedStr(sR, i)
 			i += len(enclosedStr)
 			end += len(enclosedStr)
+			res = append(res, enclosedStr)
 			continue
 		}
 

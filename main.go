@@ -7,7 +7,7 @@ import (
 	"strings"
 	"strconv"
 
-	utils "go-reloaded/utils"
+	"go-reloaded/utils"
 )
 
 func main() {
@@ -39,6 +39,7 @@ func main() {
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
 		if i == 0 {
+			res = append(res, word)
 			continue
 		}
 
@@ -48,19 +49,24 @@ func main() {
 		case "(hex)":
 			n := utils.AtoiBase(prev,"0123456789ABCDEF")
 			sentence[prevI] = strconv.Itoa(n)
+			res = append(res, sentence[prevI])
 			continue
 		case "(bin)":
 			n := utils.AtoiBase(prev,"01")
 			sentence[prevI] = strconv.Itoa(n)
+			res = append(res, sentence[prevI])
 			continue
 		case "(up)":
 			sentence[prevI] = utils.ToUpper(prev)
+			res = append(res, sentence[prevI])
 			continue
 		case "(low)":
 			sentence[prevI] = utils.ToLower(prev)
+			res = append(res, sentence[prevI])
 			continue
 		case "(cap)":
 			sentence[prevI] = utils.Capitalize(prev)
+			res = append(res, sentence[prevI])
 			continue
 		default:
 		}
@@ -69,12 +75,47 @@ func main() {
 		uPrefix := "(up,"
 		cPrefix := "(cap,"
 		if strings.HasPrefix(word, lPrefix) {
-			// nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
-			// n := utils.Atoi(nS)
+			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
+			n := utils.Atoi(nS)
+			endI := i - n
+
+			for prevI >= 0 {
+				word := sentence[prevI]
+				sentence[prevI] = utils.ToLower(word)
+				res = append(res, sentence[prevI])
+				if prevI == endI {
+					break
+				}
+				prevI--
+			}
 			continue
 		} else if strings.HasPrefix(word, uPrefix) {
+			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
+			n := utils.Atoi(nS)
+			endI := i - n
+
+			for prevI >= 0 {
+				sentence[prevI] = utils.ToUpper(word)
+				res = append(res, sentence[prevI])
+				if prevI == endI {
+					break
+				}
+				prevI--
+			}
 			continue
 		} else if strings.HasPrefix(word, cPrefix) {
+			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
+			n := utils.Atoi(nS)
+			endI := i - n
+
+			for prevI >= 0 {
+				sentence[prevI] = utils.ToUpper(word)
+				res = append(res, sentence[prevI])
+				if prevI == endI {
+					break
+				}
+				prevI--
+			}
 			continue
 		}
 
