@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"fmt"
 	"strings"
+	"strconv"
 
 	utils "go-reloaded/utils"
 )
@@ -41,12 +42,27 @@ func main() {
 			continue
 		}
 
+		prevI := i-1
+		prev := sentence[prevI]
 		switch word {
 		case "(hex)":
+			n := utils.AtoiBase(prev,"0123456789ABCDEF")
+			sentence[prevI] = strconv.Itoa(n)
+			continue
 		case "(bin)":
+			n := utils.AtoiBase(prev,"01")
+			sentence[prevI] = strconv.Itoa(n)
+			continue
 		case "(up)":
+			sentence[prevI] = utils.ToUpper(prev)
+			continue
 		case "(low)":
+			sentence[prevI] = utils.ToLower(prev)
+			continue
 		case "(cap)":
+			sentence[prevI] = utils.Capitalize(prev)
+			continue
+		default:
 		}
 
 		lPrefix := "(low,"
@@ -55,12 +71,13 @@ func main() {
 		if strings.HasPrefix(word, lPrefix) {
 			// nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
 			// n := utils.Atoi(nS)
-			
+			continue
 		} else if strings.HasPrefix(word, uPrefix) {
-
+			continue
 		} else if strings.HasPrefix(word, cPrefix) {
-
+			continue
 		}
+
 
 	}
 
