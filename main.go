@@ -41,6 +41,15 @@ func main() {
 			continue
 		}
 
+		if utils.StartsWithPunctuation(word) && len(res) > 0 {
+			wordR := []rune(word)
+			punctuation := string(wordR[0])
+			prev := res[len(res)-1]
+			res[len(res)-1] = prev + punctuation
+			res = append(res, string(wordR[1:]))
+			continue
+		}
+
 		if (utils.IsPunctuation(word) || utils.IsGroupOfPunctuations(word)) && len(res) > 0 {
 			prev := res[len(res)-1]
 			res[len(res)-1] = prev + word
