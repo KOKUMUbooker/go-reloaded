@@ -7,7 +7,7 @@ func HandleParametizedAction(word,prefix string,res []string,f handler) {
 	nS := strings.Trim(word[len(prefix) : len(word)-1], " ")
 	n := Atoi(nS)
 	lastResI := len(res)-1 
-	endI := lastResI - n
+	endI := len(res) - n
 
 	for lastResI >= 0 {
 		word := res[lastResI]
