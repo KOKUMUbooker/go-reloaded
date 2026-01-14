@@ -22,7 +22,7 @@ func main() {
 
 	input, err := fs.ReadFile(root, inDir)
 	if err != nil {
-		fmt.Println("Error occured while reading file : ", err)
+		fmt.Println("Error occurred while reading file : ", err)
 		return
 	}
 
@@ -31,6 +31,9 @@ func main() {
 
 	// 2. Initialize string array for the result
 	res := []string{}
+
+	// Stack used to help track whether ' mark is the opening or closing
+	quotesStack := []string{}
 
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
@@ -46,6 +49,20 @@ func main() {
 
 		if (word == "a" || word == "A") && i < len(sentence)-1 && utils.StartsWithVowel(sentence[i+1]) {
 			res = append(res, word+"n")
+			continue
+		}
+
+		if word == "'" && len(quotesStack) == 0 && i < len(sentence)-1 { // Means its an opening ' punctuation
+			next := sentence[i+1]
+			sentence[i+1] = "'" + next
+			quotesStack = append(quotesStack, word)
+			continue
+		}
+
+		if word == "'" && len(quotesStack) > 0 && i != 0 { // Means its an closing ' punctuation
+			prev := res[len(res)-1]
+			res[len(res)-1] = prev + "'"
+			quotesStack = []string{} 
 			continue
 		}
 		
