@@ -1,7 +1,7 @@
 package utils
 
 func AtoiBase(s string, base string) int {
-	if !isBaseValid2(base) {
+	if !isBaseValid(base) {
 		return 0
 	}
 
@@ -17,19 +17,19 @@ func AtoiBase(s string, base string) int {
 	}
 
 	for i, digit := range digits {
-		op := pow5(baseVal, len(digits)-(i+1))
+		op := pow(baseVal, len(digits)-(i+1))
 		num += (digit * op)
 	}
 
-	return 1
+	return num
 }
 
-func pow5(base, exp int) int {
+func pow(base, exp int) int {
 	if exp == 0 {
 		return 1
 	}
 
-	return base * pow5(base, exp-1)
+	return base * pow(base, exp-1)
 }
 
 func index(base string, r rune) int {
@@ -43,7 +43,7 @@ func index(base string, r rune) int {
 	return pos
 }
 
-func isBaseValid2(base string) bool {
+func isBaseValid(base string) bool {
 	rCounts := map[rune]int{}
 	var hasPlusOrMinus bool
 
