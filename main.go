@@ -21,7 +21,7 @@ func main() {
 		return
 	}
 	
-	result := processInput(input)
+	result := ProcessInput(string(input))
 
 	// Write result to file
 	outDir := os.Args[2]
