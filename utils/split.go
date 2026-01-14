@@ -23,7 +23,7 @@ func Split(s string) []string {
 			continue
 		}
 
-		for sR[i] != ' ' {
+		for sR[end] != ' ' {
 			end++
 			if end == sRLen {
 				break
