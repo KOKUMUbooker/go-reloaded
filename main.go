@@ -16,8 +16,7 @@ func main() {
 	}
 
 	inDir := os.Args[1]
-	// outDir := os.Args[2]
-
+	
 	root := os.DirFS(".")
 
 	input, err := fs.ReadFile(root, inDir)
@@ -25,7 +24,7 @@ func main() {
 		fmt.Println("Error occurred while reading file : ", err)
 		return
 	}
-
+	
 	// 1. Split sentence into words with space as separator
 	sentence := utils.Split(string(input))
 
@@ -34,7 +33,6 @@ func main() {
 
 	// Stack used to help track whether ' mark is the opening or closing
 	quotesStack := []string{}
-	fmt.Println("Sentence : ",sentence)
 
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
@@ -42,7 +40,7 @@ func main() {
 			continue
 		}
 
-		if utils.StartsWithPunctuation(word) && len(res) > 0 {
+		if len(word) > 1 && utils.StartsWithPunctuation(word) && len(res) > 0 {
 			wordR := []rune(word)
 			punctuation := string(wordR[0])
 			prev := res[len(res)-1]
@@ -121,8 +119,23 @@ func main() {
 
 	}
 
-	fmt.Println("Res : ",res)
-
 	// 4. Join the result string with space as separator
+	joinedRes := strings.Join(res," ")
+
+	// 5. Write joined result to file
+	outDir := os.Args[2]
+	file, err := os.Create(outDir)
+    if err != nil {
+        fmt.Println("Error creating file:", err)
+        return
+    }
+    defer file.Close() // Freee resource
+
+    // Write a string to the file
+    _, err = file.WriteString(joinedRes)
+    if err != nil {
+        fmt.Println("Error writing to file:", err)
+        return
+    }
 }
 
