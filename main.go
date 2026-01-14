@@ -43,6 +43,11 @@ func main() {
 			res[len(res)-1] = prev + word
 			continue
 		}
+
+		if (word == "a" || word == "A") && i < len(sentence)-1 && utils.StartsWithVowel(sentence[i+1]) {
+			res = append(res, word+"n")
+			continue
+		}
 		
 		if !utils.IsActionCmd(word) {
 			res = append(res, word)
@@ -71,7 +76,6 @@ func main() {
 		case "(cap)":
 			res[lastResI] = utils.Capitalize(prev);
 			continue
-		default:
 		}
 
 		lPrefix := "(low,"
