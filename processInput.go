@@ -7,9 +7,9 @@ import (
 	"go-reloaded/utils"
 )
 
-func processInput(input []byte) string {
+func ProcessInput(input string) string {
 	// 1. Split sentence into words with space as separator
-	sentence := utils.Split(string(input))
+	sentence := utils.Split(input)
 
 	// 2. Initialize string array for the result
 	res := []string{}
@@ -23,18 +23,18 @@ func processInput(input []byte) string {
 			continue
 		}
 
+		if (utils.IsPunctuation(word) || utils.IsGroupOfPunctuations(word)) && len(res) > 0 {
+			prev := res[len(res)-1]
+			res[len(res)-1] = prev + word
+			continue
+		}
+
 		if len(word) > 1 && utils.StartsWithPunctuation(word) && len(res) > 0 {
 			wordR := []rune(word)
 			punctuation := string(wordR[0])
 			prev := res[len(res)-1]
 			res[len(res)-1] = prev + punctuation
 			res = append(res, string(wordR[1:]))
-			continue
-		}
-
-		if (utils.IsPunctuation(word) || utils.IsGroupOfPunctuations(word)) && len(res) > 0 {
-			prev := res[len(res)-1]
-			res[len(res)-1] = prev + word
 			continue
 		}
 
