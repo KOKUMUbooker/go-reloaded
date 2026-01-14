@@ -34,8 +34,13 @@ func main() {
 
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
-		// fmt.Println("Word : ",word," i : ",i, " len of res : ",len(res))
 		if i == 0 && utils.IsActionCmd(word) {
+			continue
+		}
+
+		if (utils.IsPunctuation(word) || utils.IsGroupOfPunctuations(word)) && len(res) > 0 {
+			prev := res[len(res)-1]
+			res[len(res)-1] = prev + word
 			continue
 		}
 		
