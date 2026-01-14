@@ -34,6 +34,7 @@ func main() {
 
 	// Stack used to help track whether ' mark is the opening or closing
 	quotesStack := []string{}
+	fmt.Println("Sentence : ",sentence)
 
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
@@ -108,49 +109,13 @@ func main() {
 		uPrefix := "(up,"
 		cPrefix := "(cap,"
 		if strings.HasPrefix(word, lPrefix) {
-			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
-			n := utils.Atoi(nS)
-			endI := lastResI - n
-
-			for lastResI >= 0 {
-				word := res[lastResI]
-				updatedVal := utils.ToLower(word)
-				res[lastResI] = updatedVal;
-				if lastResI == endI {
-					break
-				}
-				lastResI--
-			}
+			utils.HandleParametizedAction(word, lPrefix, res, utils.ToLower)
 			continue
 		} else if strings.HasPrefix(word, uPrefix) {
-			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
-			n := utils.Atoi(nS)
-			endI := lastResI - n
-
-			for lastResI >= 0 {
-				word := res[lastResI]
-				updatedVal := utils.ToUpper(word)
-				res[lastResI] = updatedVal;
-				if lastResI == endI {
-					break
-				}
-				lastResI--
-			}
+			utils.HandleParametizedAction(word, uPrefix, res, utils.ToUpper)
 			continue
 		} else if strings.HasPrefix(word, cPrefix) {
-			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
-			n := utils.Atoi(nS)
-			endI := lastResI - n
-
-			for lastResI >= 0 {
-				word := res[lastResI]
-				updatedVal := utils.ToUpper(word)
-				res[lastResI] = updatedVal;
-				if lastResI == endI {
-					break
-				}
-				lastResI--
-			}
+			utils.HandleParametizedAction(word, cPrefix, res, utils.Capitalize)
 			continue
 		}
 
@@ -160,3 +125,4 @@ func main() {
 
 	// 4. Join the result string with space as separator
 }
+
