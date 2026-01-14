@@ -25,19 +25,21 @@ func main() {
 		fmt.Println("Error occured while reading file : ", err)
 		return
 	}
-	fmt.Println("Input : ", string(input))
 
 	// 1. Split sentence into words with space as separator
 	sentence := utils.Split(string(input))
 
-	fmt.Println()
-	fmt.Println("Sentence Arr ", len(sentence), " : ", sentence)
+	fmt.Println("Sentence Arr before ", len(sentence), " : ", sentence)
 
 	// 2. Initialize string array for the result
 	res := []string{}
 
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
+		if i == 0 && utils.IsActionCmd(word) {
+			continue
+		}
+		
 		if i == 0 {
 			res = append(res, word)
 			continue
@@ -48,25 +50,25 @@ func main() {
 		switch word {
 		case "(hex)":
 			n := utils.AtoiBase(prev,"0123456789ABCDEF")
-			sentence[prevI] = strconv.Itoa(n)
-			res = append(res, sentence[prevI])
+			updatedVal := strconv.Itoa(n)
+			res = append(res, updatedVal)
 			continue
 		case "(bin)":
 			n := utils.AtoiBase(prev,"01")
-			sentence[prevI] = strconv.Itoa(n)
-			res = append(res, sentence[prevI])
+			updatedVal := strconv.Itoa(n)
+			res = append(res, updatedVal)
 			continue
 		case "(up)":
-			sentence[prevI] = utils.ToUpper(prev)
-			res = append(res, sentence[prevI])
+			updatedVal := utils.ToUpper(prev)
+			res = append(res, updatedVal)
 			continue
 		case "(low)":
-			sentence[prevI] = utils.ToLower(prev)
-			res = append(res, sentence[prevI])
+			updatedVal := utils.ToLower(prev)
+			res = append(res, updatedVal)
 			continue
 		case "(cap)":
-			sentence[prevI] = utils.Capitalize(prev)
-			res = append(res, sentence[prevI])
+			updatedVal := utils.Capitalize(prev)
+			res = append(res, updatedVal)
 			continue
 		default:
 		}
@@ -119,8 +121,10 @@ func main() {
 			continue
 		}
 
-
+		res = append(res, word)
 	}
+
+	fmt.Println("Sentence Arr after ", len(sentence), " : ", sentence)
 
 	fmt.Println("Res : ",res)
 
