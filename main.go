@@ -29,46 +29,42 @@ func main() {
 	// 1. Split sentence into words with space as separator
 	sentence := utils.Split(string(input))
 
-	fmt.Println("Sentence Arr before ", len(sentence), " : ", sentence)
-
 	// 2. Initialize string array for the result
 	res := []string{}
 
 	// 3. Loop through array of words, looking for mod keys & if found call utility functions on the previous word
 	for i, word := range sentence {
+		// fmt.Println("Word : ",word," i : ",i, " len of res : ",len(res))
 		if i == 0 && utils.IsActionCmd(word) {
 			continue
 		}
 		
-		if i == 0 {
+		if !utils.IsActionCmd(word) {
 			res = append(res, word)
 			continue
 		}
 
-		prevI := i-1
-		prev := sentence[prevI]
+		lastResI := len(res)-1 
+		prev := res[lastResI]
 		switch word {
 		case "(hex)":
-			n := utils.AtoiBase(prev,"0123456789ABCDEF")
-			updatedVal := strconv.Itoa(n)
-			res = append(res, updatedVal)
+			nS := utils.AtoiBase(prev,"0123456789ABCDEF")
+			updatedVal := strconv.Itoa(nS)
+			res[lastResI] = updatedVal;
 			continue
 		case "(bin)":
 			n := utils.AtoiBase(prev,"01")
 			updatedVal := strconv.Itoa(n)
-			res = append(res, updatedVal)
+			res[lastResI] = updatedVal;
 			continue
 		case "(up)":
-			updatedVal := utils.ToUpper(prev)
-			res = append(res, updatedVal)
+			res[lastResI] = utils.ToUpper(prev);
 			continue
 		case "(low)":
-			updatedVal := utils.ToLower(prev)
-			res = append(res, updatedVal)
+			res[lastResI] = utils.ToLower(prev);
 			continue
 		case "(cap)":
-			updatedVal := utils.Capitalize(prev)
-			res = append(res, updatedVal)
+			res[lastResI] = utils.Capitalize(prev);
 			continue
 		default:
 		}
@@ -79,52 +75,51 @@ func main() {
 		if strings.HasPrefix(word, lPrefix) {
 			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
 			n := utils.Atoi(nS)
-			endI := i - n
+			endI := lastResI - n
 
-			for prevI >= 0 {
-				word := sentence[prevI]
-				sentence[prevI] = utils.ToLower(word)
-				res = append(res, sentence[prevI])
-				if prevI == endI {
+			for lastResI >= 0 {
+				word := res[lastResI]
+				updatedVal := utils.ToLower(word)
+				res[lastResI] = updatedVal;
+				if lastResI == endI {
 					break
 				}
-				prevI--
+				lastResI--
 			}
 			continue
 		} else if strings.HasPrefix(word, uPrefix) {
 			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
 			n := utils.Atoi(nS)
-			endI := i - n
+			endI := lastResI - n
 
-			for prevI >= 0 {
-				sentence[prevI] = utils.ToUpper(word)
-				res = append(res, sentence[prevI])
-				if prevI == endI {
+			for lastResI >= 0 {
+				word := res[lastResI]
+				updatedVal := utils.ToUpper(word)
+				res[lastResI] = updatedVal;
+				if lastResI == endI {
 					break
 				}
-				prevI--
+				lastResI--
 			}
 			continue
 		} else if strings.HasPrefix(word, cPrefix) {
 			nS := strings.Trim(word[len(lPrefix) : len(word)-1], " ")
 			n := utils.Atoi(nS)
-			endI := i - n
+			endI := lastResI - n
 
-			for prevI >= 0 {
-				sentence[prevI] = utils.ToUpper(word)
-				res = append(res, sentence[prevI])
-				if prevI == endI {
+			for lastResI >= 0 {
+				word := res[lastResI]
+				updatedVal := utils.ToUpper(word)
+				res[lastResI] = updatedVal;
+				if lastResI == endI {
 					break
 				}
-				prevI--
+				lastResI--
 			}
 			continue
 		}
 
-		res = append(res, word)
 	}
-
-	fmt.Println("Sentence Arr after ", len(sentence), " : ", sentence)
 
 	fmt.Println("Res : ",res)
 
