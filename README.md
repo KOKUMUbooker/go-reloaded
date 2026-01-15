@@ -30,7 +30,8 @@ go test .
 i) The program reads content of the input file
 
 ii) Splits the input string into a "sentence" string slice.
-    Words are separated under these conditions : 
+
+    "Words" in the "sentence" string slice are separated under these conditions : 
 
         - Items between spaces
         - Items starting with "(" and ending in ")"
