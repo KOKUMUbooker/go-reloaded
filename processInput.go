@@ -66,7 +66,7 @@ func ProcessInput(input string) string {
 		prev := res[lastResI]
 		switch word {
 		case "(hex)":
-			nS := utils.AtoiBase(prev,"0123456789ABCDEF")
+			nS := utils.AtoiBase(utils.ToUpper(prev),"0123456789ABCDEF")
 			updatedVal := strconv.Itoa(nS)
 			res[lastResI] = updatedVal;
 			continue
