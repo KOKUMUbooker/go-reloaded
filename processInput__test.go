@@ -36,7 +36,7 @@ func TestProcessInput(t *testing.T) {
             expected: "Welcome to the Brooklyn Bridge",
         },
 		{
-            name: "parametized cap test",
+            name: "parameterized cap test",
             input: "This is so exciting (up, 2)",
             expected: "This is SO EXCITING",
         },
@@ -84,7 +84,8 @@ func TestProcessInput(t *testing.T) {
         },
     }
 
-    for _, tt := range tests {
+    for _, tableTest := range tests {
+        tt := tableTest
         t.Run(tt.name, func(t *testing.T) {
             result := ProcessInput(tt.input)
             if result != tt.expected {
