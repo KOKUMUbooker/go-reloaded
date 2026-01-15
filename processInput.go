@@ -34,7 +34,23 @@ func ProcessInput(input string) string {
 			punctuation := string(wordR[0])
 			prev := res[len(res)-1]
 			res[len(res)-1] = prev + punctuation
-			res = append(res, string(wordR[1:]))
+
+			minusPunctuation := string(wordR[1:])
+			// Edge case - after spliting last segment is an apostrophe / punctuation
+			if utils.IsPunctuation(minusPunctuation) || (minusPunctuation == "'" && i == len(sentence)-1) {
+				prev := res[len(res)-1]
+				res[len(res)-1] = prev + minusPunctuation
+			} else if minusPunctuation == "'" && len(quotesStack) == 0 { // Is opening "'"
+				next := sentence[i+1]
+				sentence[i+1] = "'" + next
+				quotesStack = append(quotesStack, minusPunctuation)
+			} else if minusPunctuation == "'" && len(quotesStack) > 0  { // Is opening "'"
+				prev := res[len(res)-1]
+				res[len(res)-1] = prev + "'"
+				quotesStack = []string{} 
+			} else {
+				res = append(res, minusPunctuation)
+			}
 			continue
 		}
 

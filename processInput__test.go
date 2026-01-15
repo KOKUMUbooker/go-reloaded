@@ -60,7 +60,7 @@ func TestProcessInput(t *testing.T) {
             input: "There it was. A amazing rock!",
             expected: "There it was. An amazing rock!",
         },
-
+        
 		// Tests from the usage section of question
 		{
             name: "usage test 1",
@@ -82,8 +82,18 @@ func TestProcessInput(t *testing.T) {
             input: "Punctuation tests are ... kinda boring ,what do you think ?",
             expected: "Punctuation tests are... kinda boring, what do you think?",
         },
+        {
+            name: "usage test 5",
+            input: "Don not be sad ,because sad backwards is das . And das not good",
+            expected: "Don not be sad, because sad backwards is das. And das not good",
+        },
+        {
+            name: "usage test 6",
+            input: "harold wilson (cap, 2) : ' I am a optimist ,but a optimist who carries a raincoat .'",
+            expected: "Harold Wilson: 'I am an optimist, but an optimist who carries a raincoat.'",
+        },
     }
-
+    
     for _, tableTest := range tests {
         tt := tableTest
         t.Run(tt.name, func(t *testing.T) {
