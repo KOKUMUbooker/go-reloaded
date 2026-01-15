@@ -1,7 +1,9 @@
 package utils
 
 func IsVowel(s rune) bool {
-	return s == 'a' || s == 'e' || s == 'i' || s == 'o' || s == 'u' 
+	isLowerVowel := s == 'a' || s == 'e' || s == 'i' || s == 'o' || s == 'u' 
+	isUpperVowel := s == 'A' || s == 'E' || s == 'I' || s == 'O' || s == 'U' 
+	return isLowerVowel || isUpperVowel
 }
 
 func StartsWithVowel(s string) bool {
