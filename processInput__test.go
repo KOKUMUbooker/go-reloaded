@@ -11,7 +11,12 @@ type TestGroup struct {
 func TestProcessInput(t *testing.T) {
     tests := [] TestGroup {
         {
-            name: "hex conversion",
+            name: "hex conversion(lower case)",
+            input: "1e (hex) files were added",
+            expected: "30 files were added",
+        },
+        {
+            name: "hex conversion(upper case)",
             input: "1E (hex) files were added",
             expected: "30 files were added",
         },
@@ -91,6 +96,11 @@ func TestProcessInput(t *testing.T) {
             name: "usage test 6",
             input: "harold wilson (cap, 2) : ' I am a optimist ,but a optimist who carries a raincoat .'",
             expected: "Harold Wilson: 'I am an optimist, but an optimist who carries a raincoat.'",
+        },
+        {
+            name: "usage test 7",
+            input: "If I make you BREAKFAST IN BED (low, 3) just say thank you instead of: how (cap) did you get in my house (up, 2) ?",
+            expected: "If I make you breakfast in bed just say thank you instead of: How did you get in MY HOUSE?",
         },
     }
     
